@@ -1,9 +1,16 @@
-## SMURFS Wiki
+# SMURF
 
+## Getting Started 
 - [Home](Home)
+- [Tool Versions](Tool-Versions)
+
+## Installation & Configuration
 - [Installation](Installation)
 - [Configuration](Configuration)
+
+## Using SMURF
 - [Usage (basic)](Usage (basic))
-- [Usage - Part 2](Usage ‐ Part 1)
+- [Usage (advanced)](Usage (advanced))
+
+## Output Overviews
 - [Output](Output)
-- [Tool Versions](Tool-Versions)
