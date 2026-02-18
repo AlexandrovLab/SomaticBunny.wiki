@@ -9,8 +9,8 @@
 - [Configuration](Configuration)
 
 ## Using SMURF
-- [Usage (basic)](Usage - basic)
-- [Usage (advanced)](Usage (advanced))
+- [Basic Usage](Basic Usage)
+- [Adanved Usage](Adanved Usage))
 
 ## Output Overviews
 - [Output](Output)
