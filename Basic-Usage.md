@@ -70,7 +70,10 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
   </tbody>
 </table>
 
-See [Advanced Usage](Advanced-Usage)
+<blockquote>
+  ⚠️ If starting from any type of BAM file, you must provide your own reference genome files.
+  See <a href="Advanced-Usage">Advanced Usage</a>.
+</blockquote>
 
 <hr>
 
