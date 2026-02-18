@@ -1,4 +1,4 @@
-<h1>Usage ‐ Part 1</h1>
+<h1>Usage (basic)</h1>
 <h2>Basic Usage</h2>
 <p>Follow these four steps to run SMURFS on an HPC cluster.</p>
 
