@@ -50,7 +50,7 @@ The format of `sample.csv` depends on your starting point.
 
 <h3>Step 3 – Set Temporary Directories</h3>
 <p>Set the system and Nextflow temporary directories, and configure JVM memory:</p>
-<pre><code class="language-bash">export TMPDIR=/path/to/restricted/folder/
+<pre><code class="language-bash">export TMPDIR=/path/to/a/folder/
 export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
 </code></pre>
 
