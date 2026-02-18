@@ -9,7 +9,7 @@ SMURFS is an ensemble pipeline for somatic variant calling that integrates multi
 ---
 ## Quick Links
 - [Installation](#Installation)
-- [Configuration](#Configuration)
+- [Configuration](#configuration)
 - [Basic Usage](#Basic-Usage)
 - [Advanced Usage](#Advanced-Usage)
 - [Output](#Output)
