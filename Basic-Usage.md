@@ -1,5 +1,4 @@
 <h2>Quick Start Guide</h2>
-<p>Follow these four steps to run SMURFS on an HPC cluster.</p>
 
 ### Preparing your sample.csv
 
