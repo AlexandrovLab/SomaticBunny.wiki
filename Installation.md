@@ -1,5 +1,3 @@
-<html><head></head><body><h1>Installation</h1>
-
 ## Clone the Repository
 
 ```bash
@@ -25,8 +23,6 @@ Make sure the following files are present in your working directory:
 | `nextflow.config` | Pipeline configuration |
 | `conf/base.config` | Base resource configuration |
 | `sample.csv` | Sample input file |
-
-> These files can also be found in the shared directory: `/tscc/projects/ps-lalexandrov/shared/EVC_nextflow`
 
 ---
 
