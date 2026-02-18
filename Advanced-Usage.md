@@ -59,7 +59,7 @@
 
 <hr>
 
-<h2>Advanced Options</h2>
+<h2>More Advanced Options</h2>
 
 <h3>Publishing Intermediate Files</h3>
 <p>
