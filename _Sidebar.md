@@ -10,7 +10,7 @@
 
 ## Using SMURF
 - [Basic Usage](Basic-Usage)
-- [Adanved Usage](Adanved-Usage))
+- [Advanced Usage](Advanced-Usage)
 
 ## Output Overviews
 - [Output](Output)
