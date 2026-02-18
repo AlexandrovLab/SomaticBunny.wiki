@@ -5,7 +5,7 @@
 The format of `sample.csv` depends on your starting point.
 
 <details>
-  <summary>Starting from FASTQ</summary>
+  <summary>📄 Starting from FASTQ</summary>
 
   ```csv
   patient,sample,status,fastq_1,fastq_2
@@ -16,7 +16,7 @@ The format of `sample.csv` depends on your starting point.
 </details>
 
 <details>
-  <summary>Starting from BAMs</summary>
+  <summary>📄 Starting from BAMs</summary>
 
   ```csv
   patient,sample,status,bam,bai
@@ -27,7 +27,7 @@ The format of `sample.csv` depends on your starting point.
 </details>
 
 <details>
-  <summary>For ASCAT Analysis (requires sex column)</summary>
+  <summary>📄 For ASCAT Analysis (requires sex column)</summary>
 
   ```csv
   patient,sample,status,bam,bai,sex
