@@ -1,6 +1,6 @@
 # SMURFS
 
-**Somatic MUtation Recognition Framework & Suite**
+## Somatic MUtation Recognition Framework & Suite
 
 SMURFS is an ensemble pipeline for somatic variant calling that integrates multiple tools to provide comprehensive variant detection in tumor-normal paired samples.
 
