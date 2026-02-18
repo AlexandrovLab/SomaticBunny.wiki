@@ -70,6 +70,8 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
   </tbody>
 </table>
 
+See [Advanced Usage](Advanced-Usage)
+
 <hr>
 
 <h3>⚪ Available Tools (optional)</h3>
