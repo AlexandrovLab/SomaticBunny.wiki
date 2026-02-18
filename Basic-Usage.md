@@ -1,3 +1,4 @@
+<h2>Quick Start Guide</h2>
 <p>Follow these four steps to run SMURFS on an HPC cluster.</p>
 
 <h3>Step 1 – Request a Compute Node</h3>
@@ -25,12 +26,14 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
 
 <hr>
 
-<h2>🔴 Type (required)</h2>
+
+<h2>Parameters</h2>
+<h3>🔴 Type (required)</h3>
 <p>Use the <code>--type</code> parameter to specify which type of sequencing files to run: `exome` or `genome`.</p>
 
 <hr>
 
-<h2>🔴 Reference Genomes (required)</h2>
+<h3>🔴 Reference Genomes (required)</h3>
 <p>Use the <code>--genome</code> parameter to select a built-in reference genome. Note that tool availability varies by genome — comprehensive support is provided for human references.</p>
 
 <table>
@@ -48,7 +51,7 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
 <hr>
 
 
-<h2>🔴 Pipeline Steps (required)</h2>
+<h3>🔴 Pipeline Steps (required)</h3>
 <p>
   The SMURFS workflow is divided into four sequential steps. Use the <code>--first_step</code> parameter
   to start from any point in the pipeline — useful when you already have intermediate files (e.g., BAMs)
@@ -69,7 +72,7 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
 
 <hr>
 
-<h2>⚪ Available Tools (optional)</h2>
+<h3>⚪ Available Tools (optional)</h3>
 <p>
   Use the <code>--tool</code> parameter to enable optional variant callers. Multiple tools can be specified as a comma-separated list.
   Four SNV/INDEL callers (<code>mutect2</code>, <code>strelka</code>, <code>sage</code>, <code>muse</code>) are always run by default.
