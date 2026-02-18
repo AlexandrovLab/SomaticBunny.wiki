@@ -1,8 +1,11 @@
 ## Configure Memory & Directories
 
-Before running, adjust these two settings to suit your compute environment.
+Before running, adjust these settings to suit your compute environment.
 
-### Temporary Directory — `main.nf`
+***
+
+
+<h2> ⚙️ Temporary Directory — `main.nf` </h2>
 
 Set `params.mkdup_temp_dir` to a writable location for MarkDuplicates temporary files.
 
@@ -13,7 +16,9 @@ params.mkdup_temp_dir = "/path/to/ideal/mkdup_tmp/folder/"
 
 **Default:** `$projectDir/mkdup_tmp`
 
-### Nextflow Work Directory — `nextflow.config`
+***
+
+<h2> ⚙️ Nextflow Work Directory — `nextflow.config` </h2>
 
 Set `workDir` to control where Nextflow stores intermediate pipeline files.
 
@@ -25,3 +30,30 @@ workDir = "/path/to/ideal/intermediate/work/folder/"
 **Default:** `./work`
 
 > **Tip:** On shared HPC clusters, point both directories to a high-throughput scratch filesystem to avoid filling up your home quota.
+
+***
+<h2> ⚙️ Executor Configuration </h2>
+<p>
+  SMURFS uses <strong>SLURM</strong> as its default executor. If you are running on a different HPC scheduler
+  or cluster, you will need to update the executor settings in two places.
+</p>
+
+<h3>1. <code>nextflow.config</code></h3>
+<p>Specify your executor and job submission settings:</p>
+<pre><code class="language-groovy">// Executor-specific settings
+executor {
+    name = 'slurm'                    // e.g. 'sge', 'pbs', 'lsf', 'local'
+    submitRateLimit = '2sec'          // limit the rate at which jobs are submitted
+}
+</code></pre>
+
+<h3>2. <code>conf/base.config</code></h3>
+<p>Set the executor and your cluster-specific queue and account options:</p>
+<pre><code class="language-groovy">process.executor = 'slurm'
+clusterOptions = '-p platinum -q hcp-ddp302 -A ddp302'
+</code></pre>
+
+<blockquote>
+  ℹ️ For a full list of supported executors (SGE, PBS, LSF, etc.), see the
+  <a href="https://www.nextflow.io/docs/latest/executor.html">Nextflow Executor documentation</a>.
+</blockquote>
