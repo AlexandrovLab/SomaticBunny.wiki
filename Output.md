@@ -3,18 +3,18 @@
 
 Directory | Description | Optional
 -- | -- | --
-ASCAT/ | Allele-specific copy number calls | ✅ --tool ascat
-BAM/ | Processed BAM files | ✅ --publish raw_bam / markdup_bam / recal_bam
-CNVkit/ | Copy number variant calls | ✅ --tool cnvkit
+ASCAT/ | Allele-specific copy number calls | ✅ `--tool ascat`
+BAM/ | Processed BAM files | ✅ `--publish raw_bam / markdup_bam / recal_bam`
+CNVkit/ | Copy number variant calls | ✅ `--tool cnvkit`
 Conpair/ | Tumor-normal concordance & contamination estimates |  
-Delly/ | Structural variant calls | ✅ --tool delly
+Delly/ | Structural variant calls | ✅ `--tool delly`
 FASTQC/ | Read quality reports |  
-MANTA/ | Structural variant calls | ✅ --tool manta
+MANTA/ | Structural variant calls | ✅ `--tool manta`
 MKDUP/ | MarkDuplicates metrics |  
 mosdepth/ | Coverage statistics |  
 MuSE/ | SNV calls (MuSE2) |  
 Mutect2/ | SNV/INDEL calls (Mutect2) |  
-RECALIBRATE/ | Base quality score recalibration tables | ✅ --publish recal_bam
+RECALIBRATE/ | Base quality score recalibration tables | ✅ `--publish recal_bam`
 REPORT/ | Aggregate pipeline report |  
 SAGE/ | SNV/INDEL calls (SAGE) |  
 STRELKA/ | SNV/INDEL calls (Strelka2) |  
