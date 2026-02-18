@@ -1,36 +1,42 @@
 <h2>Quick Start Guide</h2>
 <p>Follow these four steps to run SMURFS on an HPC cluster.</p>
 
-### Prepare Your `sample.csv`
+### Preparing your sample.csv
 
 The format of `sample.csv` depends on your starting point.
 
-### Starting from FASTQ
+<details>
+  <summary>Starting from FASTQ</summary>
 
-```csv
-patient,sample,status,fastq_1,fastq_2
-UCSD101,A,normal,/PATH/TO/ERR5285401_1.fastq.gz,/PATH/TO/ERR5285401_2.fastq.gz
-UCSD101,A,tumor,/PATH/TO/ERR5285402_1.fastq.gz,/PATH/TO/ERR5285402_2.fastq.gz
-UCSD101,B,tumor,/PATH/TO/ERR5285402_1.fastq.gz,/PATH/TO/ERR5285402_2.fastq.gz
-```
+  ```csv
+  patient,sample,status,fastq_1,fastq_2
+  UCSD101,A,normal,/PATH/TO/ERR5285401_1.fastq.gz,/PATH/TO/ERR5285401_2.fastq.gz
+  UCSD101,A,tumor,/PATH/TO/ERR5285402_1.fastq.gz,/PATH/TO/ERR5285402_2.fastq.gz
+  UCSD101,B,tumor,/PATH/TO/ERR5285402_1.fastq.gz,/PATH/TO/ERR5285402_2.fastq.gz
+  ```
+</details>
 
-### Starting from BAMs
+<details>
+  <summary>Starting from BAMs</summary>
 
-```csv
-patient,sample,status,bam,bai,sex
-UCSD101,A,normal,/PATH/TO/UCSD101_A_normal.bam,/PATH/TO/UCSD101_A_normal.bam.bai,XY
-UCSD101,A,tumor,/PATH/TO/UCSD101_A_tumor.bam,/PATH/TO/UCSD101_A_tumor.bam.bai,XY
-UCSD101,B,tumor,/PATH/TO/UCSD101_B_tumor.bam,/PATH/TO/UCSD101_B_tumor.bam.bai,XY
-```
+  ```csv
+  patient,sample,status,bam,bai
+  UCSD101,A,normal,/PATH/TO/UCSD101_A_normal.bam,/PATH/TO/UCSD101_A_normal.bam.bai
+  UCSD101,A,tumor,/PATH/TO/UCSD101_A_tumor.bam,/PATH/TO/UCSD101_A_tumor.bam.bai
+  UCSD101,B,tumor,/PATH/TO/UCSD101_B_tumor.bam,/PATH/TO/UCSD101_B_tumor.bam.bai
+  ```
+</details>
 
-### For ASCAT Analysis (requires `sex` column)
+<details>
+  <summary>For ASCAT Analysis (requires sex column)</summary>
 
-```csv
-patient,sample,status,fastq_1,fastq_2,sex
-UCSD101,A,normal,/PATH/TO/ERR5285401_1.fastq.gz,/PATH/TO/ERR5285401_2.fastq.gz,XY
-UCSD101,A,tumor,/PATH/TO/ERR5285402_1.fastq.gz,/PATH/TO/ERR5285402_2.fastq.gz,XY
-UCSD101,B,tumor,/PATH/TO/ERR5285402_1.fastq.gz,/PATH/TO/ERR5285402_2.fastq.gz,XY
-```
+  ```csv
+  patient,sample,status,bam,bai,sex
+  UCSD101,A,normal,/PATH/TO/UCSD101_A_normal.bam,/PATH/TO/UCSD101_A_normal.bam.bai,XY
+  UCSD101,A,tumor,/PATH/TO/UCSD101_A_tumor.bam,/PATH/TO/UCSD101_A_tumor.bam.bai,XY
+  UCSD101,B,tumor,/PATH/TO/UCSD101_B_tumor.bam,/PATH/TO/UCSD101_B_tumor.bam.bai,XY
+  ```
+</details>
 
 ---
 
