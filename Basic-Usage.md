@@ -86,6 +86,96 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
   </tbody>
 </table>
 
+<h3> Tool Support by Reference Genome</h3>
+<p>Not all tools are available for every reference genome. The table below shows which tools are supported for each genome.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tool</th>
+      <th>Category</th>
+      <th>GRCh38</th>
+      <th>GRCh37</th>
+      <th>mm39</th>
+      <th>RN7</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>fastqc</code></td>
+      <td>QC</td>
+      <td>✅</td><td>✅</td><td>✅</td><td>✅</td>
+    </tr>
+    <tr>
+      <td><code>bwa_mem</code></td>
+      <td>Alignment</td>
+      <td>✅</td><td>✅</td><td>✅</td><td>✅</td>
+    </tr>
+    <tr>
+      <td><code>mkdup</code></td>
+      <td>Pre-processing</td>
+      <td>✅</td><td>✅</td><td>✅</td><td>✅</td>
+    </tr>
+    <tr>
+      <td><code>recalibrate</code></td>
+      <td>Pre-processing</td>
+      <td>✅</td><td>✅</td><td>⚪</td><td>⚪</td>
+    </tr>
+    <tr>
+      <td><code>mutect2</code></td>
+      <td>SNV/INDEL</td>
+      <td>✅</td><td>✅</td><td>✅</td><td>✅</td>
+    </tr>
+    <tr>
+      <td><code>strelka</code></td>
+      <td>SNV/INDEL</td>
+      <td>✅</td><td>✅</td><td>✅</td><td>✅</td>
+    </tr>
+    <tr>
+      <td><code>sage</code></td>
+      <td>SNV/INDEL</td>
+      <td>✅</td><td>✅</td><td>⚪</td><td>⚪</td>
+    </tr>
+    <tr>
+      <td><code>muse</code></td>
+      <td>SNV/INDEL</td>
+      <td>✅</td><td>✅</td><td>✅</td><td>✅</td>
+    </tr>
+    <tr>
+      <td><code>manta</code></td>
+      <td>SV</td>
+      <td>✅</td><td>✅</td><td>✅</td><td>✅</td>
+    </tr>
+    <tr>
+      <td><code>delly</code></td>
+      <td>SV</td>
+      <td>✅</td><td>✅</td><td>⚪</td><td>⚪</td>
+    </tr>
+    <tr>
+      <td><code>ascat</code></td>
+      <td>CNV</td>
+      <td>✅</td><td>✅</td><td>⚪</td><td>⚪</td>
+    </tr>
+    <tr>
+      <td><code>cnvkit</code></td>
+      <td>CNV</td>
+      <td>✅</td><td>✅</td><td>✅</td><td>✅</td>
+    </tr>
+    <tr>
+      <td><code>mosdepth</code></td>
+      <td>QC</td>
+      <td>✅</td><td>✅</td><td>✅</td><td>✅</td>
+    </tr>
+    <tr>
+      <td><code>conpair</code></td>
+      <td>QC</td>
+      <td>✅</td><td>✅</td><td>⚪</td><td>⚪</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>✅ Supported &nbsp;&nbsp; ⚪ Not available for this genome</p>
+
 <hr>
 
 
