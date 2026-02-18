@@ -3,7 +3,7 @@ Before running, adjust these settings to suit your compute environment.
 ***
 
 
-<h2> ⚙️ Temporary Directory — `main.nf` </h2>
+<h2> 📋 Temporary Directory — `main.nf` </h2>
 
 Set `params.mkdup_temp_dir` to a writable location for MarkDuplicates temporary files.
 
@@ -16,7 +16,7 @@ params.mkdup_temp_dir = "/path/to/ideal/mkdup_tmp/folder/"
 
 ***
 
-<h2> ⚙️ Nextflow Work Directory — `nextflow.config` </h2>
+<h2> 📋 Nextflow Work Directory — `nextflow.config` </h2>
 
 Set `workDir` to control where Nextflow stores intermediate pipeline files.
 
