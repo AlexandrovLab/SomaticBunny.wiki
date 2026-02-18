@@ -28,7 +28,30 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
 
 <hr>
 
-<h2>Pipeline Steps</h2>
+<h2>🔴 Type (required)</h2>
+<p>Use the <code>--type</code> parameter to specify which type of sequencing files to run: `exome` or `genome`.</p>
+
+<hr>
+
+<h2>🔴 Reference Genomes (required)</h2>
+<p>Use the <code>--genome</code> parameter to select a built-in reference genome. Note that tool availability varies by genome — comprehensive support is provided for human references.</p>
+
+<table>
+  <thead>
+    <tr><th>Genome</th><th>Species</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>GRCh38</code></td><td>Human (hg38)</td></tr>
+    <tr><td><code>GRCh37</code></td><td>Human (hg19)</td></tr>
+    <tr><td><code>mm39</code></td><td>Mouse</td></tr>
+    <tr><td><code>RN7</code></td><td>Rat</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+
+<h2>🔴 Pipeline Steps (required)</h2>
 <p>
   The SMURFS workflow is divided into four sequential steps. Use the <code>--first_step</code> parameter
   to start from any point in the pipeline — useful when you already have intermediate files (e.g., BAMs)
@@ -49,24 +72,7 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
 
 <hr>
 
-<h2>Reference Genomes</h2>
-<p>Use the <code>--genome</code> parameter to select a built-in reference genome. Note that tool availability varies by genome — comprehensive support is provided for human references.</p>
-
-<table>
-  <thead>
-    <tr><th>Genome</th><th>Species</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>GRCh38</code></td><td>Human (hg38)</td></tr>
-    <tr><td><code>GRCh37</code></td><td>Human (hg19)</td></tr>
-    <tr><td><code>mm39</code></td><td>Mouse</td></tr>
-    <tr><td><code>RN7</code></td><td>Rat</td></tr>
-  </tbody>
-</table>
-
-<hr>
-
-<h2>Available Tools</h2>
+<h2>⚪ Available Tools (optional)</h2>
 <p>
   Use the <code>--tool</code> parameter to enable optional variant callers. Multiple tools can be specified as a comma-separated list.
   Four SNV/INDEL callers (<code>mutect2</code>, <code>strelka</code>, <code>sage</code>, <code>muse</code>) are always run by default.
