@@ -1,5 +1,3 @@
-## Configure Memory & Directories
-
 Before running, adjust these settings to suit your compute environment.
 
 ***
