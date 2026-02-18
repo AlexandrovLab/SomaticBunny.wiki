@@ -1,4 +1,4 @@
-<h2>Quick Start Guide</h2>
+<h2>🚀 Quick Start Guide</h2>
 
 ### Preparing your sample.csv
 
@@ -65,7 +65,7 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
 <hr>
 
 
-<h2>Parameters</h2>
+<h2>ℹ️ Parameters</h2>
 <h3>🔴 Type (required)</h3>
 <p>Use the <code>--type</code> parameter to specify which type of sequencing files to run: `exome` or `genome`.</p>
 
