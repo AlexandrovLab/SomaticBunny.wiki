@@ -7,7 +7,19 @@ SMURFS is an ensemble pipeline for somatic variant calling that integrates multi
 ![SMURFS Pipeline Workflow](https://github.com/AlexandrovLab/SMURFS/blob/main/workflow_logo/SMURFS.png)
 
 ---
+## Quick Links
+- [Overview](#overview)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Usage](#usage)
+  - [Basic Usage](#basic-usage)
+  - [Custom Reference Genome](#custom-reference-genome)
+  - [Advanced Options](#advanced-options)
+- [Output](#output)
+- [Tool Versions](#tool-versions)
 
+---
 ## What SMURFS Detects
 
 SMURFS integrates multiple variant calling tools to improve detection accuracy for:
@@ -24,10 +36,10 @@ This pipeline is designed to work with **paired tumor-normal** whole-genome or w
 ## Prerequisites
 
 - **Conda / Mamba** for environment management
-- **Nextflow** (installed as a conda environment — see [[installation guide](https://www.nextflow.io/docs/latest/install.html)](https://www.nextflow.io/docs/latest/install.html))
+- **Nextflow** (installed as a conda environment — see [installation guide](https://www.nextflow.io/docs/latest/install.html)
 
 ---
 
 ## Contact
 
-For questions or issues, please open a GitHub Issue or contact the [[Alexandrov Lab](https://github.com/AlexandrovLab)](https://github.com/AlexandrovLab).
+For questions or issues, please open a GitHub Issue or contact the [Alexandrov Lab](https://github.com/AlexandrovLab).
