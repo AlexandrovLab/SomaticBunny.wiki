@@ -16,7 +16,7 @@ params.mkdup_temp_dir = "/path/to/ideal/mkdup_tmp/folder/"
 
 ***
 
-<h2> 📋 Nextflow Work Directory — `nextflow.config` </h2>
+<h3> 📋 Nextflow Work Directory — `nextflow.config` </h3>
 
 Set `workDir` to control where Nextflow stores intermediate pipeline files.
 
@@ -30,7 +30,7 @@ workDir = "/path/to/ideal/intermediate/work/folder/"
 > **Tip:** On shared HPC clusters, point both directories to a high-throughput scratch filesystem to avoid filling up your home quota.
 
 ***
-<h2> ⚙️ Executor Configuration </h2>
+<h3> ⚙️ Executor Configuration </h3>
 <p>
   SMURFS uses <strong>SLURM</strong> as its default executor. If you are running on a different HPC scheduler
   or cluster, you will need to update the executor settings in two places.
