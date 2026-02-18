@@ -1,4 +1,4 @@
-## Clone the Repository
+## 🔧 Clone the Repository
 
 ```bash
 git clone https://github.com/AlexandrovLab/SMURFS.git
@@ -7,13 +7,13 @@ cd SMURFS
 
 ---
 
-## Install [Nextflow](https://www.nextflow.io/docs/latest/install.html)
+## 🔧 Install [Nextflow](https://www.nextflow.io/docs/latest/install.html)
 
 Install [Nextflow](https://www.nextflow.io/docs/latest/install.html) as a conda environment.
 
 ---
 
-## Verify Required Files
+## 🔧 Verify Required Files
 
 Make sure the following files are present in your working directory:
 
