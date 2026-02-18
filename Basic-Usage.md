@@ -1,5 +1,4 @@
 <h2>Quick Start Guide</h2>
-
 ### Preparing your sample.csv
 
 The format of `sample.csv` depends on your starting point.
