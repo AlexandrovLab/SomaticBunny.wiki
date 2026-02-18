@@ -1,6 +1,39 @@
 <h2>Quick Start Guide</h2>
 <p>Follow these four steps to run SMURFS on an HPC cluster.</p>
 
+### Prepare Your `sample.csv`
+
+The format of `sample.csv` depends on your starting point.
+
+### Starting from FASTQ
+
+```csv
+patient,sample,status,fastq_1,fastq_2
+UCSD101,A,normal,/PATH/TO/ERR5285401_1.fastq.gz,/PATH/TO/ERR5285401_2.fastq.gz
+UCSD101,A,tumor,/PATH/TO/ERR5285402_1.fastq.gz,/PATH/TO/ERR5285402_2.fastq.gz
+UCSD101,B,tumor,/PATH/TO/ERR5285402_1.fastq.gz,/PATH/TO/ERR5285402_2.fastq.gz
+```
+
+### Starting from BAMs
+
+```csv
+patient,sample,status,bam,bai,sex
+UCSD101,A,normal,/PATH/TO/UCSD101_A_normal.bam,/PATH/TO/UCSD101_A_normal.bam.bai,XY
+UCSD101,A,tumor,/PATH/TO/UCSD101_A_tumor.bam,/PATH/TO/UCSD101_A_tumor.bam.bai,XY
+UCSD101,B,tumor,/PATH/TO/UCSD101_B_tumor.bam,/PATH/TO/UCSD101_B_tumor.bam.bai,XY
+```
+
+### For ASCAT Analysis (requires `sex` column)
+
+```csv
+patient,sample,status,fastq_1,fastq_2,sex
+UCSD101,A,normal,/PATH/TO/ERR5285401_1.fastq.gz,/PATH/TO/ERR5285401_2.fastq.gz,XY
+UCSD101,A,tumor,/PATH/TO/ERR5285402_1.fastq.gz,/PATH/TO/ERR5285402_2.fastq.gz,XY
+UCSD101,B,tumor,/PATH/TO/ERR5285402_1.fastq.gz,/PATH/TO/ERR5285402_2.fastq.gz,XY
+```
+
+---
+
 <h3>Step 1 – Request a Compute Node</h3>
 <p>Request an interactive node with sufficient resources for the pipeline:</p>
 <pre><code class="language-bash">srun -N 1 -n 1 -c 16 --mem 250G -t 80:00:00 -p platinum -q hcp-ddp302 -A ddp302 --pty bash
