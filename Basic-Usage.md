@@ -124,13 +124,13 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
 <h3>Default Tools (always run)</h3>
 <table>
   <thead>
-    <tr><th>Category</th><th>Tool</th><th>Description</th></tr>
+    <tr><th>Category</th><th>Tool</th></tr>
   </thead>
   <tbody>
-    <tr><td>SNV/INDEL Callers</td><td><code>mutect2</code></td><td>GATK somatic SNV/INDEL caller</td></tr>
-    <tr><td></td><td><code>strelka</code></td><td>Fast somatic SNV/INDEL caller</td></tr>
-    <tr><td></td><td><code>sage</code></td><td>High-performance somatic caller</td></tr>
-    <tr><td></td><td><code>muse</code></td><td>SNV caller with tissue-specific error model</td></tr>
+    <tr><td>SNV/INDEL Callers</td><td><code>mutect2</code></td></tr>
+    <tr><td></td><td><code>strelka</code></td></tr>
+    <tr><td></td><td><code>sage</code></td></tr>
+    <tr><td></td><td><code>muse</code></td></tr>
   </tbody>
 </table>
 
