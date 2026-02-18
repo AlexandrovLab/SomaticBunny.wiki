@@ -9,7 +9,7 @@
 - [Configuration](Configuration)
 
 ## Using SMURF
-- [Usage (basic)](Usage (basic))
+- [Usage (basic)](Usage - basic)
 - [Usage (advanced)](Usage (advanced))
 
 ## Output Overviews
