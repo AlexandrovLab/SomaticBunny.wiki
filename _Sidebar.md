@@ -1,4 +1,4 @@
-# SMURF
+# SMURFS
 
 ## Getting Started 
 - [Home](Home)
