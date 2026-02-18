@@ -1,4 +1,3 @@
-<h2>Basic Usage</h2>
 <p>Follow these four steps to run SMURFS on an HPC cluster.</p>
 
 <h3>Step 1 – Request a Compute Node</h3>
