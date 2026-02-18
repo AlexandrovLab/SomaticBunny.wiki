@@ -21,14 +21,6 @@ This pipeline is designed to work with **paired tumor-normal** whole-genome or w
 
 ---
 
-## Quick Links
-
-- [[Installation & Configuration](https://claude.ai/chat/Installation-and-Configuration)](Installation-and-Configuration)
-- [[Usage](https://claude.ai/chat/Usage)](Usage)
-- [[Output & Tool Versions](https://claude.ai/chat/Output-and-Tool-Versions)](Output-and-Tool-Versions)
-
----
-
 ## Prerequisites
 
 - **Conda / Mamba** for environment management
