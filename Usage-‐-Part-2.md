@@ -1,0 +1,94 @@
+<h2>Custom Reference Genome</h2>
+<p>
+  When starting the pipeline from BAM files (<code>--first_step markdup</code>, <code>recalibration</code>, or <code>variant_calling</code>),
+  you <strong>must</strong> provide your own reference genome files. This is because BAM files are already aligned to a specific reference,
+  and the pipeline needs the matching reference for downstream analysis.
+</p>
+<p>
+  When starting from <code>mapping</code>, these parameters are <strong>optional</strong> and will fall back to the pipeline's
+  built-in defaults for the selected <code>--genome</code>.
+</p>
+
+<h3>Required Parameters</h3>
+<p>All five files must be provided together. The pipeline will exit with an error if any are missing.</p>
+<table>
+  <thead>
+    <tr><th>Parameter</th><th>Description</th><th>Example</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>--ref</code></td><td>Reference FASTA file</td><td><code>/path/to/hg38_genome.fa</code></td></tr>
+    <tr><td><code>--ref_fai</code></td><td>FASTA index file</td><td><code>/path/to/hg38_genome.fa.fai</code></td></tr>
+    <tr><td><code>--ref_dict</code></td><td>Sequence dictionary</td><td><code>/path/to/hg38_genome.dict</code></td></tr>
+    <tr><td><code>--bed</code></td><td>Callable regions BED file (bgzipped)</td><td><code>/path/to/callable_regions.bed.gz</code></td></tr>
+    <tr><td><code>--bed_tbi</code></td><td>Tabix index for the BED file</td><td><code>/path/to/callable_regions.bed.gz.tbi</code></td></tr>
+  </tbody>
+</table>
+
+<h3>Example</h3>
+<pre><code class="language-bash">nextflow run main.nf \
+  --type genome \
+  --genome GRCh38 \
+  --first_step variant_calling \
+  --sample sample.csv \
+  --ref /path/to/hg38_genome.fa \
+  --ref_fai /path/to/hg38_genome.fa.fai \
+  --ref_dict /path/to/hg38_genome.dict \
+  --bed /path/to/hg38_genome_callable_regions.bed.gz \
+  --bed_tbi /path/to/hg38_genome_callable_regions.bed.gz.tbi
+</code></pre>
+
+<p>
+  When a custom reference is provided, the pipeline will automatically generate the scattered interval lists
+  required by GATK tools (Mutect2, BaseRecalibrator, etc.) from your reference.
+</p>
+
+<blockquote>
+<p>
+  ⚠️ <strong>Your custom reference genome must use the <code>chr</code> prefix for contig names</strong>
+  (e.g., <code>chr1</code>, <code>chr2</code>, ..., <code>chrX</code>, <code>chrY</code>).
+  The pipeline's built-in database files (dbSNP, gnomAD, Panel of Normals, known indels, etc.) all use
+  <code>chr</code>-prefixed contig names. A reference without the <code>chr</code> prefix
+  (e.g., <code>1</code>, <code>2</code>, ..., <code>X</code>, <code>Y</code>) will cause tools such as
+  Mutect2, MuSE, Strelka, SAGE, and BQSR to fail due to contig name mismatches.
+</p>
+<p>
+  Different GRCh38 builds that include additional or fewer contigs (e.g., alt contigs, decoys, HLA) are
+  supported as long as the standard chromosomes use the <code>chr</code> prefix.
+</p>
+</blockquote>
+
+<hr>
+
+<h2>Advanced Options</h2>
+
+<h3>Publishing Intermediate Files</h3>
+<p>
+  By default, intermediate files are not saved to reduce disk usage. Use the <code>--publish</code> parameter
+  to retain specific file types for downstream analysis or troubleshooting:
+</p>
+<pre><code class="language-bash">nextflow run main.nf --type genome --genome GRCh38 --first_step mapping --publish raw_bam,markdup_bam
+</code></pre>
+<table>
+  <thead>
+    <tr><th>Option</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>raw_bam</code></td><td>Raw BAM files from BWA-MEM2 alignment</td></tr>
+    <tr><td><code>markdup_bam</code></td><td>BAM files after duplicate marking</td></tr>
+    <tr><td><code>recal_bam</code></td><td>Base quality score recalibrated BAM files</td></tr>
+  </tbody>
+</table>
+
+<h3>Resuming Failed Runs</h3>
+<p>
+  If the pipeline terminates with an error or the interactive node is killed, you can resume from the last
+  successfully completed process using Nextflow's built-in caching with the <code>-resume</code> flag.
+  Only failed or incomplete tasks will be re-executed:
+</p>
+<pre><code class="language-bash">nextflow run main.nf --type genome --genome GRCh38 --first_step mapping --tool ascat,manta -resume
+</code></pre>
+
+<h3>Email Notifications</h3>
+<p>To receive an email when the pipeline completes (successfully or with errors), use the <code>-N</code> flag:</p>
+<pre><code class="language-bash">nextflow run main.nf --type genome --genome GRCh38 --first_step mapping --tool ascat,manta -N your_email@example.com
+</code></pre>
