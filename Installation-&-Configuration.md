@@ -1,6 +1,6 @@
 <html><head></head><body><h1>Installation</h1>
 
-## 1. Clone the Repository
+## Clone the Repository
 
 ```bash
 git clone https://github.com/AlexandrovLab/SMURFS.git
@@ -9,13 +9,13 @@ cd SMURFS
 
 ---
 
-## 2. Install [Nextflow](https://www.nextflow.io/docs/latest/install.html)
+## Install [Nextflow](https://www.nextflow.io/docs/latest/install.html)
 
 Install [Nextflow](https://www.nextflow.io/docs/latest/install.html) as a conda environment.
 
 ---
 
-## 3. Verify Required Files
+## Verify Required Files
 
 Make sure the following files are present in your working directory:
 
@@ -30,7 +30,7 @@ Make sure the following files are present in your working directory:
 
 ---
 
-## 4. Prepare Your `sample.csv`
+## Prepare Your `sample.csv`
 
 The format of `sample.csv` depends on your starting point.
 
