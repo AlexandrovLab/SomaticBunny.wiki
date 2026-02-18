@@ -8,16 +8,11 @@ SMURFS is an ensemble pipeline for somatic variant calling that integrates multi
 
 ---
 ## Quick Links
-- [Overview](#overview)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Usage](#usage)
-  - [Basic Usage](#basic-usage)
-  - [Custom Reference Genome](#custom-reference-genome)
-  - [Advanced Options](#advanced-options)
-- [Output](#output)
-- [Tool Versions](#tool-versions)
+- [Installation](#Installation)
+- [Configuration](#Configuration)
+- [Basic Usage](#Basic-Usage)
+- [Advanced Usage](#Advanced-Usage)
+- [Output](#Output)
 
 ---
 ## What SMURFS Detects
