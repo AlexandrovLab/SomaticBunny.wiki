@@ -1,15 +1,23 @@
-<html><head></head><body><h1>Usage</h1>
+<h1>Usage: Part 1</h1>
+
 <h2>Basic Usage</h2>
+<p>Follow these four steps to run SMURFS on an HPC cluster.</p>
+
 <h3>Step 1 – Request a Compute Node</h3>
+<p>Request an interactive node with sufficient resources for the pipeline:</p>
 <pre><code class="language-bash">srun -N 1 -n 1 -c 16 --mem 250G -t 80:00:00 -p platinum -q hcp-ddp302 -A ddp302 --pty bash
 </code></pre>
+
 <h3>Step 2 – Activate Nextflow Environment</h3>
 <pre><code class="language-bash">conda activate env_nf
 </code></pre>
+
 <h3>Step 3 – Set Temporary Directories</h3>
+<p>Set the system and Nextflow temporary directories, and configure JVM memory:</p>
 <pre><code class="language-bash">export TMPDIR=/path/to/restricted/folder/
 export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
 </code></pre>
+
 <h3>Step 4 – Run the Pipeline</h3>
 <pre><code class="language-bash">nextflow run main.nf \
   --type [genome|exome] \
@@ -17,32 +25,80 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
   --first_step [mapping|markdup|recalibration|variant_calling] \
   --tool [ascat,manta,...]
 </code></pre>
+
 <hr>
-<h2>Pipeline Steps (<code>--first_step</code>)</h2>
 
-Value | Description | Required Input
--- | -- | --
-mapping | Align FASTQ files to the reference genome | fastq_1, fastq_2
-markdup | Mark duplicate reads from aligned BAMs | Raw BAM + BAI
-recalibration | Base quality score recalibration (BQSR) | Mark-duplicated BAM + BAI
-variant_calling | Run variant calling tools | Recalibrated BAM + BAI
+<h2>Pipeline Steps</h2>
+<p>
+  The SMURFS workflow is divided into four sequential steps. Use the <code>--first_step</code> parameter
+  to start from any point in the pipeline — useful when you already have intermediate files (e.g., BAMs)
+  from a previous run or external source.
+</p>
 
+<table>
+  <thead>
+    <tr><th><code>--first_step</code></th><th>Description</th><th>Required Input</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>mapping</code></td><td>Align FASTQ files to the reference genome using BWA-MEM2</td><td><code>fastq_1</code>, <code>fastq_2</code></td></tr>
+    <tr><td><code>markdup</code></td><td>Mark duplicate reads in aligned BAM files using GATK MarkDuplicates</td><td>Raw BAM + BAI</td></tr>
+    <tr><td><code>recalibration</code></td><td>Perform base quality score recalibration (BQSR)</td><td>Mark-duplicated BAM + BAI</td></tr>
+    <tr><td><code>variant_calling</code></td><td>Run somatic variant calling tools</td><td>Recalibrated BAM + BAI</td></tr>
+  </tbody>
+</table>
 
-<h3>Resuming Failed Runs</h3>
-<p>If a run is interrupted, resume from the last successful process with <code>-resume</code>:</p>
-<pre><code class="language-bash">nextflow run main.nf \
-  --type genome \
-  --genome GRCh38 \
-  --first_step mapping \
-  --tool ascat,manta \
-  -resume
+<hr>
+
+<h2>Reference Genomes</h2>
+<p>Use the <code>--genome</code> parameter to select a built-in reference genome. Note that tool availability varies by genome — comprehensive support is provided for human references.</p>
+
+<table>
+  <thead>
+    <tr><th>Genome</th><th>Species</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>GRCh38</code></td><td>Human (hg38)</td></tr>
+    <tr><td><code>GRCh37</code></td><td>Human (hg19)</td></tr>
+    <tr><td><code>mm39</code></td><td>Mouse</td></tr>
+    <tr><td><code>RN7</code></td><td>Rat</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>Available Tools</h2>
+<p>
+  Use the <code>--tool</code> parameter to enable optional variant callers. Multiple tools can be specified as a comma-separated list.
+  Four SNV/INDEL callers (<code>mutect2</code>, <code>strelka</code>, <code>sage</code>, <code>muse</code>) are always run by default.
+</p>
+
+<h3>Default Tools (always run)</h3>
+<table>
+  <thead>
+    <tr><th>Category</th><th>Tool</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>SNV/INDEL Callers</td><td><code>mutect2</code></td><td>GATK somatic SNV/INDEL caller</td></tr>
+    <tr><td></td><td><code>strelka</code></td><td>Fast somatic SNV/INDEL caller</td></tr>
+    <tr><td></td><td><code>sage</code></td><td>High-performance somatic caller</td></tr>
+    <tr><td></td><td><code>muse</code></td><td>SNV caller with tissue-specific error model</td></tr>
+  </tbody>
+</table>
+
+<h3>Optional Tools (enabled via <code>--tool</code>)</h3>
+<table>
+  <thead>
+    <tr><th>Category</th><th>Tool</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>SV Callers</td><td><code>manta</code></td><td>Structural variant and indel caller</td></tr>
+    <tr><td></td><td><code>delly</code></td><td>Integrated structural variant detection</td></tr>
+    <tr><td>CNV Callers</td><td><code>ascat</code></td><td>Allele-specific copy number analysis <strong>(requires <code>sex</code> column in <code>sample.csv</code>)</strong></td></tr>
+    <tr><td></td><td><code>cnvkit</code></td><td>Copy number variation detection from targeted DNA sequencing</td></tr>
+  </tbody>
+</table>
+
+<p>Example — running multiple optional tools:</p>
+<pre><code class="language-bash"># Run Manta for SVs and ASCAT for CNVs
+nextflow run main.nf --genome GRCh38 --type genome --first_step mapping --tool manta,ascat
 </code></pre>
-<h3>Email Notifications</h3>
-<p>Receive a completion email with the <code>-N</code> flag:</p>
-<pre><code class="language-bash">nextflow run main.nf \
-  --type genome \
-  --genome GRCh38 \
-  --first_step mapping \
-  --tool ascat,manta \
-  -N your_email@example.com
-</code></pre></body></html>
