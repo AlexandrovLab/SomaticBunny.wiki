@@ -1,8 +1,8 @@
 ## 🚀 Clone the Repository
 
 ```bash
-git clone https://github.com/AlexandrovLab/SMURFS.git
-cd SMURFS
+git clone https://github.com/AlexandrovLab/MS-SOMATICX.git
+cd MS-SOMATICX
 ```
 
 ---
