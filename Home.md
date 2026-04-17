@@ -1,10 +1,10 @@
-# SMURFS
+# MS-SOMATICX
 
 ## Somatic MUtation Recognition Framework & Suite
 
-SMURFS is an ensemble pipeline for somatic variant calling that integrates multiple tools to provide comprehensive variant detection in tumor-normal paired samples.
+MS-SOMATICX is an ensemble pipeline for somatic variant calling that integrates multiple tools to provide comprehensive variant detection in tumor-normal paired samples.
 
-![SMURFS Pipeline Workflow](https://github.com/AlexandrovLab/SMURFS/blob/main/workflow_logo/SMURFS.png)
+![MS-SOMATICX Pipeline Workflow](https://github.com/AlexandrovLab/MS-SOMATICX/blob/main/workflow_logo/MS-SOMATICX.png)
 
 ---
 ## Quick Links
@@ -15,9 +15,9 @@ SMURFS is an ensemble pipeline for somatic variant calling that integrates multi
 - [Output](Output)
 
 ---
-## What SMURFS Detects
+## What MS-SOMATICX Detects
 
-SMURFS integrates multiple variant calling tools to improve detection accuracy for:
+MS-SOMATICX integrates multiple variant calling tools to improve detection accuracy for:
 
 - **SNVs** – Single Nucleotide Variants
 - **INDELs** – Insertions and Deletions
