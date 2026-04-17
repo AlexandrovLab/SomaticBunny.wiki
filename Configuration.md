@@ -32,7 +32,7 @@ workDir = "/path/to/ideal/intermediate/work/folder/"
 ***
 <h3> ⚙️ Executor Configuration </h3>
 <p>
-  SMURFS uses <strong>SLURM</strong> as its default executor. If you are running on a different HPC scheduler
+  MS-SOMATICX uses <strong>SLURM</strong> as its default executor. If you are running on a different HPC scheduler
   or cluster, you will need to update the executor settings in two places.
 </p>
 
