@@ -181,7 +181,7 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
 
 <h3>🔴 Pipeline Steps (required)</h3>
 <p>
-  The SMURFS workflow is divided into four sequential steps. Use the <code>--first_step</code> parameter
+  The MS-SOMATICX workflow is divided into four sequential steps. Use the <code>--first_step</code> parameter
   to start from any point in the pipeline — useful when you already have intermediate files (e.g., BAMs)
   from a previous run or external source.
 </p>
