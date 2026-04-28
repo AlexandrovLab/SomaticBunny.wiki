@@ -60,6 +60,11 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
   --genome [GRCh38|GRCh37|mm39|RN7] \
   --first_step [mapping|markdup|recalibration|variant_calling] \
   --tool [ascat,manta,...]
+  --ref /path/to/hg38_genome.fa \
+  --ref_fai /path/to/hg38_genome.fa.fai \
+  --ref_dict /path/to/hg38_genome.dict \
+  --bed /path/to/hg38_genome_callable_regions.bed.gz \
+  --bed_tbi /path/to/hg38_genome_callable_regions.bed.gz.tbi
 </code></pre>
 
 <hr>
