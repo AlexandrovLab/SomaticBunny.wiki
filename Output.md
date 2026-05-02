@@ -1,7 +1,7 @@
 <html><head></head><body><h1>Output</h1>
 <p>All results and reports are stored in the <strong><code>RESULTS/</code></strong> folder upon pipeline completion.</p>
 
-Directory | Description | Optional
+Directory | Description | Optional (exists only when specified)
 -- | -- | --
 ASCAT/ | Allele-specific copy number calls | ✅ `--tool ascat`
 BAM/ | Processed BAM files | ✅ `--publish raw_bam / markdup_bam / recal_bam`
