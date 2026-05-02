@@ -14,7 +14,7 @@ MKDUP/ | MarkDuplicates metrics |  
 mosdepth/ | Coverage statistics |  
 MuSE/ | SNV calls (MuSE2) |  
 Mutect2/ | SNV/INDEL calls (Mutect2) |  
-POST/ | snvs_filtered/ indels_filtered/ special_mutations/
+POST/ | snvs_filtered/   indels_filtered/   special_mutations/
 RECALIBRATE/ | Base quality score recalibration tables | ✅ `--publish recal_bam`
 REPORT/ | Aggregate pipeline report |  
 SAGE/ | SNV/INDEL calls (SAGE) |  
