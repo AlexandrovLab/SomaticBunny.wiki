@@ -27,7 +27,7 @@ Make sure the following files and folders are present in your working directory:
 
 | Folder | Description |
 |------|-------------|
-| `conf` | Configuraation folder |
+| `conf` | Configuration folder |
 | `Modules` | All process module scripts |
 
 
