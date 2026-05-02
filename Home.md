@@ -49,6 +49,7 @@ Available reference genomes:
 ## Contact
 
 For questions or issues, please open a GitHub Issue or contact the [Alexandrov Lab](https://github.com/AlexandrovLab).
+
 Copyright (c) 2026 Ting Yang, George Wu, and the Alexandrov lab
 
 All rights reserved.
