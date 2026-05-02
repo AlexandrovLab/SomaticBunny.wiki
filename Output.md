@@ -21,8 +21,8 @@ SAGE/ | SNV/INDEL calls (SAGE) |  
 STRELKA/ | SNV/INDEL calls (Strelka2) |  
 
 The final consensus called and filtered mutations will be located inside `POST` folders: `snvs_filtered/`   `indels_filtered/`   `special_mutations/`:
-* For SNVs, please refer to `POST/snvs_filtered/2outof4` _**_PASSed.vcf**_ files, which contain the mutations that have been called by at least 2 callers after PASS filtering
-* For INDELs, please refer to `POST/indels_filtered/2outof3` _**_PASSed.vcf**_ files, which contain the mutations that have been called by at least 2 callers after PASS filtering
+* For SNVs, please refer to `POST/snvs_filtered/2outof4` _**_PASSed.vcf**_ files, which contain the snv mutations that have been called by at least 2 callers after PASS filtering
+* For INDELs, please refer to `POST/indels_filtered/2outof3` _**_PASSed.vcf**_ files, which contain the indel mutations that have been called by at least 2 callers after PASS filtering
 * The sixth column in the PASSed.vcf file denotes the caller that calls such a mutation: where **_mt_** represents mutect2, _**sa**_ represents sage, _**st**_ represents strelka2, and _**ms**_ represents muse2
 
 
