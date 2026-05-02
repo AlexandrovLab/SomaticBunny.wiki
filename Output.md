@@ -14,11 +14,17 @@ MKDUP/ | MarkDuplicates metrics |  
 mosdepth/ | Coverage statistics |  
 MuSE/ | SNV calls (MuSE2) |  
 Mutect2/ | SNV/INDEL calls (Mutect2) |  
-POST/ | snvs_filtered/   indels_filtered/   special_mutations/
+POST/ | consensus called mutations (see details below)
 RECALIBRATE/ | Base quality score recalibration tables | ✅ `--publish recal_bam`
 REPORT/ | Aggregate pipeline report |  
 SAGE/ | SNV/INDEL calls (SAGE) |  
 STRELKA/ | SNV/INDEL calls (Strelka2) |  
+
+The final consensus called and filtered mutations will be located inside `POST` folders: `snvs_filtered/`   `indels_filtered/`   `special_mutations/`:
+* For SNVs, please refer to `POST/snvs_filtered/2outof4` _**_PASSed.vcf**_ files, which contain the mutations that have been called by at least 2 callers after PASS filtering
+* For INDELs, please refer to `POST/indels_filtered/2outof3` _**_PASSed.vcf**_ files, which contain the mutations that have been called by at least 2 callers after PASS filtering
+* The sixth column in the PASSed.vcf file denotes the caller that calls such a mutation: where **_mt_** represents mutect2, _**sa**_ represents sage, _**st**_ represents strelka2, and _**ms**_ represents muse2
+
 
 
 <blockquote>
