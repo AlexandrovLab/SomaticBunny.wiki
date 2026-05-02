@@ -27,6 +27,16 @@ MS-SOMATICX integrates multiple variant calling tools to improve detection accur
 This pipeline is designed to work with **paired tumor-normal** whole-genome or whole-exome sequencing data.
 
 ---
+Available reference genomes
+
+| Genomes | 
+|---------|
+| GRCh38  | 
+| GRCh37  | 
+| mm39  | 
+| RN7  | 
+
+---
 
 ## Prerequisites
 
