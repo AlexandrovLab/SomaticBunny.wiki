@@ -15,12 +15,19 @@ Install [Nextflow](https://www.nextflow.io/docs/latest/install.html) as a conda 
 
 ## 📋 Verify Required Files
 
-Make sure the following files are present in your working directory:
+Make sure the following files and folders are present in your working directory:
 
 | File | Description |
 |------|-------------|
 | `main.nf` | Main Nextflow pipeline script |
 | `nextflow.config` | Pipeline configuration |
 | `conf/base.config` | Base resource configuration |
-| `sample.csv` | Sample input file |
+| `sample.csv` | Your sample input file |
+
+| Folder | Description |
+|------|-------------|
+| `conf` | Configuraation folder |
+| `Modules` | All process module scripts |
+
+
 
