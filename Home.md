@@ -43,7 +43,12 @@ Available reference genomes:
 - **Conda / Mamba** for environment management
 - **Nextflow** (installed as a conda environment — see [installation guide](https://www.nextflow.io/docs/latest/install.html)
 
+
 ---
+
+## Contact
+
+For questions or issues, please open a GitHub Issue or contact the [Alexandrov Lab](https://github.com/AlexandrovLab).
 Copyright (c) 2026 Ting Yang, George Wu, and the Alexandrov lab
 
 All rights reserved.
@@ -55,9 +60,3 @@ Permission is granted only to authorized collaborators for review and collaborat
 Redistribution, public posting, reuse, modification, or incorporation into other projects without explicit written permission from the authors is prohibited.
 
 This software and associated methods are unpublished work.
-
----
-
-## Contact
-
-For questions or issues, please open a GitHub Issue or contact the [Alexandrov Lab](https://github.com/AlexandrovLab).
