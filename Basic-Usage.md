@@ -244,5 +244,5 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
 
 <p>Example — running multiple optional tools:</p>
 <pre><code class="language-bash"># Run Manta for SVs and ASCAT for CNVs
-nextflow run main.nf --genome GRCh38 --type genome --first_step mapping --tool manta,ascat
+nextflow run main.nf ...... --tool manta,ascat
 </code></pre>
