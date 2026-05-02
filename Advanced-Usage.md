@@ -85,10 +85,10 @@
   successfully completed process using Nextflow's built-in caching with the <code>-resume</code> flag.
   Only failed or incomplete tasks will be re-executed:
 </p>
-<pre><code class="language-bash">nextflow run main.nf --type genome --genome GRCh38 --first_step mapping --tool ascat,manta -resume
+<pre><code class="language-bash">nextflow run main.nf ...... -resume
 </code></pre>
 
 <h3>Email Notifications</h3>
 <p>To receive an email when the pipeline completes (successfully or with errors), use the <code>-N</code> flag:</p>
-<pre><code class="language-bash">nextflow run main.nf --type genome --genome GRCh38 --first_step mapping --tool ascat,manta -N your_email@example.com
+<pre><code class="language-bash">nextflow run main.nf ...... -N your_email@example.com
 </code></pre>
