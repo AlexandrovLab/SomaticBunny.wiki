@@ -16,6 +16,7 @@ Install [Nextflow](https://www.nextflow.io/docs/latest/install.html) as a conda 
 ## 📋 Verify Required Files
 
 Make sure the following files and folders are present in your working directory:
+> You only need to provide your own `sample.csv`, and other files and folders should already be pulled when cloning MS-SOMATICX.
 
 | File | Description |
 |------|-------------|
