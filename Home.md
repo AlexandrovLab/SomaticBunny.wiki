@@ -1,10 +1,8 @@
-# MS-SOMATICX
+# Somatic-Bunny
 
-## Somatic MUtation Recognition Framework & Suite
+Somatic-Bunny is an ensemble pipeline for somatic variant calling that integrates multiple tools to provide comprehensive variant detection in tumor-normal paired samples.
 
-MS-SOMATICX is an ensemble pipeline for somatic variant calling that integrates multiple tools to provide comprehensive variant detection in tumor-normal paired samples.
-
-![MS-SOMATICX Pipeline Workflow](https://github.com/AlexandrovLab/MS-SOMATICX/blob/main/workflow_logo/MS-SOMATICX.png)
+![Somatic-Bunny Pipeline Workflow](https://github.com/AlexandrovLab/Somatic-Bunny/blob/main/workflow_logo/Somatic-Bunny.png)
 
 ---
 ## Quick Links
@@ -15,9 +13,9 @@ MS-SOMATICX is an ensemble pipeline for somatic variant calling that integrates 
 - [Output](Output)
 
 ---
-## What MS-SOMATICX Detects
+## What Somatic-Bunny Detects
 
-MS-SOMATICX integrates multiple variant calling tools to improve detection accuracy for:
+Somatic-Bunny integrates multiple variant calling tools to improve detection accuracy for:
 
 - **SNVs** – Single Nucleotide Variants
 - **INDELs** – Insertions and Deletions
