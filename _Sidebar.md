@@ -1,4 +1,4 @@
-# SMURFS
+# SomaticBunny
 
 ## Getting Started 
 - [Home](Home)
