@@ -101,7 +101,7 @@ If you don't have your own ref files, you can point it to the SomaticBunny ref f
   </tbody>
 </table>
 
-<h3> Tool Support by Reference Genome</h3>
+<h3> Tools Support by Reference Genome</h3>
 <p>Not all tools are available for every reference genome. The table below shows which tools are supported for each genome.</p>
 
 <table>
