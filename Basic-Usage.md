@@ -59,7 +59,8 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
   --type [genome|exome] \
   --genome [GRCh38|GRCh37|mm39|RN7] \
   --first_step [mapping|markdup|recalibration|variant_calling] \
-  --tool [ascat,manta,...]
+  --tool [ascat,manta,...] \
+  --database_path /path/to/SomaticBunny_database \
   --ref /path/to/hg38_genome.fa \
   --ref_fai /path/to/hg38_genome.fa.fai \
   --ref_dict /path/to/hg38_genome.dict \
