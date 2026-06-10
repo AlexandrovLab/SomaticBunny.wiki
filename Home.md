@@ -1,8 +1,8 @@
-# Somatic-Bunny
+# SomaticBunny
 
-Somatic-Bunny is an ensemble pipeline for somatic variant calling that integrates multiple tools to provide comprehensive variant detection in tumor-normal paired samples.
+SomaticBunny is an ensemble pipeline for somatic variant calling that integrates multiple tools to provide comprehensive variant detection in tumor-normal paired samples.
 
-![Somatic-Bunny Pipeline Workflow](https://github.com/AlexandrovLab/Somatic-Bunny/blob/main/workflow_logo/Somatic-Bunny.png)
+![SomaticBunny Pipeline Workflow](https://github.com/AlexandrovLab/SomaticBunny/blob/main/workflow_logo/SomaticBunny.png)
 
 ---
 ## Quick Links
@@ -13,9 +13,9 @@ Somatic-Bunny is an ensemble pipeline for somatic variant calling that integrate
 - [Output](Output)
 
 ---
-## What Somatic-Bunny Detects
+## What SomaticBunny Detects
 
-Somatic-Bunny integrates multiple variant calling tools to improve detection accuracy for:
+SomaticBunny integrates multiple variant calling tools to improve detection accuracy for:
 
 - **SNVs** – Single Nucleotide Variants
 - **INDELs** – Insertions and Deletions
