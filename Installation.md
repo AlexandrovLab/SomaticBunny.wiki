@@ -1,7 +1,7 @@
 ## 🚀 Clone the Repository
 
 ```bash
-git clone https://github.com/AlexandrovLab/Somatic-Bunny.git
+git clone https://github.com/AlexandrovLab/SomaticBunny.git
 cd Somatic-Bunny
 ```
 
