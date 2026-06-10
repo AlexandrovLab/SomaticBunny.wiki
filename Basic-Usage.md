@@ -71,7 +71,7 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
 If you don't have your own ref files, you can point it to the SomaticBunny ref files:
 
 ### GRCh38
-<pre><code class="language-bash">--ref /location/to/SomaticBunny/GRCh38_ref/GRCh38.d1.vd1.fa 
+<pre><code class="language-bash">--ref /path/to/SomaticBunny/GRCh38_ref/GRCh38.d1.vd1.fa 
 --ref_fai /path/to/SomaticBunny/GRCh38_ref/GRCh38.d1.vd1.fa.fai 
 --ref_dict /path/to/SomaticBunny/GRCh38_ref/GRCh38.d1.vd1.dict 
 --bed /path/to/SomaticBunny/GRCh38_ref/hg38_chr.bed.gz 
