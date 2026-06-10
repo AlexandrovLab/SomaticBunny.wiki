@@ -13,7 +13,7 @@ Install [Nextflow](https://www.nextflow.io/docs/latest/install.html) as a conda 
 
 ---
 
-## Download the SomaticBunny_database
+## 🌟 Download the SomaticBunny_database
 Download the `SomaticBunny_database` and place it on your cluster
 
 ## 📋 Verify Required Files
