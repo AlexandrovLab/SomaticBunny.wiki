@@ -2,7 +2,7 @@
 
 ```bash
 git clone https://github.com/AlexandrovLab/SomaticBunny.git
-cd Somatic-Bunny
+cd SomaticBunny
 ```
 
 ---
