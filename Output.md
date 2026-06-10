@@ -1,4 +1,8 @@
 <html><head></head><body><h1>Output</h1>
+
+## Log file
+You can find the pipeline execution log file `pipeline.log` in your work directory 
+
 <p>All results and reports are stored in the <strong><code>RESULTS/</code></strong> folder upon pipeline completion.</p>
 
 Directory | Description | Optional (exists only when specified)
@@ -17,7 +21,7 @@ Mutect2/ | SNV/INDEL calls (Mutect2) |  
 POST/ | consensus called mutations (see details below)
 POST/VAF/ | VAF values annotated files (see details below) |
 RECALIBRATE/ | Base quality score recalibration tables | ✅ `--publish recal_bam`
-REPORT/ | Aggregate pipeline report |  
+REPORT/ | Aggregated pipeline report with all bam file check report |  
 SAGE/ | SNV/INDEL calls (SAGE) |  
 STRELKA/ | SNV/INDEL calls (Strelka2) |  
 
