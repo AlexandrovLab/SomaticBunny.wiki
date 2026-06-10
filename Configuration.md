@@ -45,13 +45,16 @@ executor {
 }
 </code></pre>
 
+If you are running under a local interactive node without submitting jobs (which we do not recommend), comment these out 
+
+
 <h3>2. <code>conf/base.config</code></h3>
 <p>Set the executor and your cluster-specific queue and account options:</p>
 <pre><code class="language-groovy">process.executor = 'slurm'
 clusterOptions = '-p platinum -q hcp-ddp302 -A ddp302'
 </code></pre>
 
-If you are running under a local interactive node without submitting jobs (which we do not recommend), do `executor = 'local'` instead
+If you are running under a local interactive node without submitting jobs (which we do not recommend), comment these out and do `executor = 'local'` instead
 
 <blockquote>
   ℹ️ For a full list of supported executors (SGE, PBS, LSF, etc.), see the
