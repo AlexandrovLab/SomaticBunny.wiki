@@ -72,10 +72,10 @@ If you don't have your own ref files, you can point it to the SomaticBunny ref f
 
 ### GRCh38
 <pre><code class="language-bash">--ref /location/to/SomaticBunny/GRCh38_ref/GRCh38.d1.vd1.fa 
---ref_fai /location/to/SomaticBunny/GRCh38_ref/GRCh38.d1.vd1.fa.fai 
---ref_dict /location/to/SomaticBunny/GRCh38_ref/GRCh38.d1.vd1.dict 
---bed /location/to/SomaticBunny/GRCh38_ref/hg38_chr.bed.gz 
---bed_tbi /location/to/SomaticBunny/GRCh38_ref/hg38_chr.bed.gz.tbi
+--ref_fai /path/to/SomaticBunny/GRCh38_ref/GRCh38.d1.vd1.fa.fai 
+--ref_dict /path/to/SomaticBunny/GRCh38_ref/GRCh38.d1.vd1.dict 
+--bed /path/to/SomaticBunny/GRCh38_ref/hg38_chr.bed.gz 
+--bed_tbi /path/to/SomaticBunny/GRCh38_ref/hg38_chr.bed.gz.tbi
 </code></pre>
 
 <hr>
