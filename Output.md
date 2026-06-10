@@ -33,5 +33,5 @@ For INDELs, please refer to `indels_filtered/2outof3` _**_PASSed.vcf**_ files, w
 
 The sixth column in the PASSed.vcf file denotes the caller that calls such a mutation: where **_mt_** represents mutect2, _**sa**_ represents sage, _**st**_ represents strelka2, and _**ms**_ represents muse2
 
-* Within the VAF/ folder, you will find the VAF value annotated vcf file (${patient}_${sample}_VAF.vcf) using the 2 out of 3 INDEL and 2 out of 4 SNV combined vcf for each individual.
+* Within the `VAF/` folder, you will find the VAF value annotated vcf file (${patient}_${sample}_VAF.vcf) using the 2 out of 3 INDEL and 2 out of 4 SNV combined vcf for each individual.
 
