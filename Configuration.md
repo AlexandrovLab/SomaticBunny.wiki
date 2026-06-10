@@ -51,6 +51,8 @@ executor {
 clusterOptions = '-p platinum -q hcp-ddp302 -A ddp302'
 </code></pre>
 
+If you are running under a local interactive node without submitting jobs (which we do not recommend), do `executor = 'local'` instead
+
 <blockquote>
   ℹ️ For a full list of supported executors (SGE, PBS, LSF, etc.), see the
   <a href="https://www.nextflow.io/docs/latest/executor.html">Nextflow Executor documentation</a>.
