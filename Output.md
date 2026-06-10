@@ -3,6 +3,7 @@
 ## Log file
 You can find the pipeline execution log file `pipeline.log` in your work directory 
 
+## All output files
 <p>All results and reports are stored in the <strong><code>RESULTS/</code></strong> folder upon pipeline completion.</p>
 
 Directory | Description | Optional (exists only when specified)
