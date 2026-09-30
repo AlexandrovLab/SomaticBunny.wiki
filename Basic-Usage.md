@@ -128,6 +128,12 @@ process.clusterOptions = '-p &lt;partition&gt; -A &lt;account&gt;'
   e.g. <code>'--partition=compute --account=mylab --qos=normal'</code>.
 </p>
 
+<p>
+  If your nodes are smaller than the default requests (up to 16 CPUs and 250 GB for some steps), cap what any job can request:
+</p>
+<pre><code class="language-bash">nextflow run main.nf -profile slurm,conda -c my_cluster.config --max_cpus 32 --max_memory 192.GB --max_time 72.h ...
+</code></pre>
+
 <h3>Software</h3>
 <p>
   SomaticBunny installs its tools with Conda (<code>-profile conda</code>, or <code>-profile mamba</code> for faster environment creation).
