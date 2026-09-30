@@ -79,6 +79,42 @@
   </tbody>
 </table>
 
+<h3>Aggressive Cleanup of Intermediate Files</h3>
+<p>
+  By default, all intermediate files are kept in the Nextflow work directory so runs can be resumed with
+  <code>-resume</code>. Use the <code>--cleanup</code> flag to delete intermediate BAM files and work
+  directories during the run and save disk space:
+</p>
+<pre><code class="language-bash">nextflow run main.nf --type genome --genome GRCh38 --first_step mapping --cleanup
+</code></pre>
+<p>
+  A warning is printed at the start of the run and written to <code>pipeline.log</code> when cleanup is enabled.
+  Files are removed per sample, and only after the relevant step has finished successfully.
+</p>
+<table>
+  <thead>
+    <tr><th>Cleanup step</th><th>Runs when</th><th>Deletes</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>CLEANUP_BWA</code></td>
+      <td><code>--first_step</code> is <code>mapping</code> or <code>markdup</code></td>
+      <td>BWA-MEM2 work directories and staged raw BAM files</td>
+    </tr>
+    <tr>
+      <td><code>CLEANUP_MKDUP_RECAL</code></td>
+      <td><code>--type genome</code> with <code>--genome GRCh38</code> or <code>GRCh37</code></td>
+      <td>Duplicate-marked BAMs, per-chunk and merged recalibration BAMs, and their work directories</td>
+    </tr>
+  </tbody>
+</table>
+<p><strong>Before enabling cleanup:</strong></p>
+<ul>
+  <li><code>-resume</code> cannot reuse cleaned steps. If a run fails, those steps and everything downstream will be recomputed.</li>
+  <li>Cleanup searches the entire work directory by sample ID. Use a separate <code>-work-dir</code> per project to avoid deleting files from other runs that share sample names.</li>
+  <li>Deleted intermediate files cannot be recovered. Leave cleanup off for test runs or when you may need to troubleshoot.</li>
+</ul>
+
 <h3>Resuming Failed Runs</h3>
 <p>
   If the pipeline terminates with an error or the interactive node is killed, you can resume from the last
