@@ -40,7 +40,7 @@ The format of `sample.csv` depends on your starting point.
 ---
 
 <h3>Step 1 – Request a Compute Node</h3>
-<p>Request an interactive node with sufficient resources for the pipeline:</p>
+<p>Request an interactive node with sufficient resources for the pipeline (TSCC example; on another cluster, use your own partition and account):</p>
 <pre><code class="language-bash">srun -N 1 -n 1 -c 16 --mem 250G -t 80:00:00 -p platinum -q hcp-ddp302 -A ddp302 --pty bash
 </code></pre>
 
@@ -55,7 +55,9 @@ export NXF_OPTS="-Djava.io.tmpdir=${TMPDIR} -Xms4g -Xmx16g"
 </code></pre>
 
 <h3>Step 4 – Run the Pipeline</h3>
+<p>Choose where jobs run with <code>-profile</code> (see <strong>Choosing Where Jobs Run</strong> below). This example runs on TSCC:</p>
 <pre><code class="language-bash">nextflow run main.nf \
+  -profile tscc_slurm,conda \
   --type [genome|exome] \
   --genome [GRCh38|GRCh37|mm39|RN7] \
   --first_step [mapping|markdup|recalibration|variant_calling] \
@@ -77,6 +79,60 @@ If you don't have your own ref files, you can point it to the SomaticBunny ref f
 --bed /path/to/SomaticBunny/GRCh38_ref/hg38_chr.bed.gz 
 --bed_tbi /path/to/SomaticBunny/GRCh38_ref/hg38_chr.bed.gz.tbi
 </code></pre>
+
+<hr>
+
+<h2>🖥️ Choosing Where Jobs Run</h2>
+<p>
+  Use <code>-profile</code> to choose the scheduler, combined with <code>conda</code> for the software.
+  Profiles are separated by a comma, with no space.
+</p>
+
+<table>
+  <thead>
+    <tr><th>Profile</th><th>Runs on</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>tscc_slurm,conda</code></td><td>UCSD TSCC: each job is submitted to SLURM with the lab's partition, QoS and account</td></tr>
+    <tr><td><code>slurm,conda</code></td><td>Any SLURM cluster: each job is submitted to SLURM with the cluster's defaults, or with your own options (see below)</td></tr>
+    <tr><td><code>conda</code></td><td>The current machine only (no scheduler)</td></tr>
+  </tbody>
+</table>
+
+<blockquote>
+  ⚠️ Without <code>tscc_slurm</code> or <code>slurm</code>, all jobs run on the machine where Nextflow is started,
+  which is not practical for WGS data.
+</blockquote>
+
+<h3>Running on Other SLURM Clusters</h3>
+<p>
+  If your cluster needs a partition, account or QoS, put them in a small config file of your own and pass it with <code>-c</code>.
+  You don't need to edit SomaticBunny's <code>nextflow.config</code>, so your settings are kept when you update the pipeline.
+</p>
+
+<p>1. Create <code>my_cluster.config</code> (any name works):</p>
+<pre><code class="language-groovy">// my_cluster.config
+process.clusterOptions = '-p &lt;partition&gt; -A &lt;account&gt;'
+</code></pre>
+
+<p>2. Run with the <code>slurm</code> profile and your config:</p>
+<pre><code class="language-bash">nextflow run main.nf \
+  -profile slurm,conda \
+  -c my_cluster.config \
+  --type genome \
+  ......
+</code></pre>
+
+<p>
+  <code>process.clusterOptions</code> is passed to every job as extra <code>sbatch</code> options, so anything <code>sbatch</code> accepts works,
+  e.g. <code>'--partition=compute --account=mylab --qos=normal'</code>.
+</p>
+
+<h3>Software</h3>
+<p>
+  SomaticBunny installs its tools with Conda (<code>-profile conda</code>, or <code>-profile mamba</code> for faster environment creation).
+  Container engines such as Docker and Singularity are not supported.
+</p>
 
 <hr>
 
@@ -255,5 +311,5 @@ If you don't have your own ref files, you can point it to the SomaticBunny ref f
 
 <p>Example — running multiple optional tools:</p>
 <pre><code class="language-bash"># Run Manta for SVs and ASCAT for CNVs
-nextflow run main.nf ...... --tool manta,ascat
+nextflow run main.nf -profile tscc_slurm,conda ...... --tool manta,ascat
 </code></pre>
