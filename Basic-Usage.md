@@ -125,7 +125,7 @@ process.clusterOptions = '-p &lt;partition&gt; -A &lt;account&gt;'
 
 <p>
   <code>process.clusterOptions</code> is passed to every job as extra <code>sbatch</code> options, so anything <code>sbatch</code> accepts works,
-  e.g. <code>'--partition=compute --account=mylab --qos=normal'</code>.
+  e.g. <code>--partition=compute --account=mylab --qos=normal</code>.
 </p>
 
 <p>
