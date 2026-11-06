@@ -115,6 +115,40 @@
   <li>Deleted intermediate files cannot be recovered. Leave cleanup off for test runs or when you may need to troubleshoot.</li>
 </ul>
 
+<h3>Unvalidated Genomes (RN7)</h3>
+<p>
+  <code>RN7</code> is listed as a genome but has not been validated: the database ships no Mutect2 panel of
+  normals and no MuSE dbSNP file for it, and no RN7 sample has been run through the pipeline end to end.
+  To avoid producing unverified calls by accident, the pipeline refuses <code>--genome RN7</code> at startup:
+</p>
+<pre><code class="language-text">ERROR: genome 'RN7' is not validated: no Mutect2 panel of normals exists and no RN7 sample has been run
+through the pipeline. Re-run with --allow_unvalidated_genome true to proceed; Mutect2 will run without -pon.
+</code></pre>
+<p>
+  To run it anyway, opt in explicitly:
+</p>
+<pre><code class="language-bash">nextflow run main.nf --type genome --genome RN7 --first_step mapping --sample sample.csv --allow_unvalidated_genome true
+</code></pre>
+<p>What changes in an opted-in RN7 run:</p>
+<table>
+  <thead>
+    <tr><th>Tool</th><th>Behaviour</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Mutect2</td><td>Runs without <code>--panel-of-normals</code> (a warning is printed at startup). Expect lower specificity; recurrent artefacts and germline leakage are not filtered by a PON.</td></tr>
+    <tr><td>MuSE</td><td>Runs without a dbSNP file (<code>-D</code> omitted).</td></tr>
+    <tr><td>SAGE, Conpair, BQSR, ASCAT, Delly, consensus calling (POST)</td><td>Not run. These are available for GRCh38 and GRCh37 only, so an RN7 run produces per-caller VCFs but no consensus VCF.</td></tr>
+  </tbody>
+</table>
+<blockquote>
+<p>
+  ⚠️ Results from an unvalidated genome have not been benchmarked. Use them for exploratory work only, and
+  state the missing PON in any downstream report. If a rat panel of normals becomes available, add it as
+  <code>mutect2_pon</code> in the <code>RN7</code> block of <code>main.nf</code>; the startup refusal can then
+  be removed once an end-to-end run has been checked.
+</p>
+</blockquote>
+
 <h3>Resuming Failed Runs</h3>
 <p>
   If the pipeline terminates with an error or the interactive node is killed, you can resume from the last
