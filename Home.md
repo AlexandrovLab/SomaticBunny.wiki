@@ -2,6 +2,8 @@
 
 SomaticBunny is an ensemble pipeline for somatic variant calling that integrates multiple tools to provide comprehensive variant detection in tumor-normal paired samples.
 
+**Current version:** 1.0.1 (see [Tool Versions](Tool-Versions))
+
 ![SomaticBunny Pipeline Workflow](https://github.com/AlexandrovLab/SomaticBunny/blob/main/workflow_logo/SomaticBunny.png)
 
 ---
@@ -11,6 +13,7 @@ SomaticBunny is an ensemble pipeline for somatic variant calling that integrates
 - [Basic Usage](Basic-Usage)
 - [Advanced Usage](Advanced-Usage)
 - [Output](Output)
+- [Tool Versions](Tool-Versions)
 
 ---
 ## What SomaticBunny Detects
@@ -27,19 +30,20 @@ This pipeline is designed to work with **paired tumor-normal** whole-genome or w
 ---
 Available reference genomes:
 
-| Genomes | 
-|---------|
-| GRCh38  | 
-| GRCh37  | 
-| mm39  | 
-| RN7  | 
+| Genome | Status |
+|--------|--------|
+| GRCh38 | Supported |
+| GRCh37 | Supported |
+| mm39   | Supported (Mutect2, Strelka2, MuSE; no SAGE, BQSR, Conpair, mosdepth, ASCAT or Delly) |
+| RN7    | Experimental: same tools as mm39, no Mutect2 panel of normals, requires `--allow_unvalidated_genome true` (see [Advanced Usage](Advanced-Usage)) |
 
 ---
 
 ## Prerequisites
 
 - **Conda / Mamba** for environment management
-- **Nextflow** (installed as a conda environment — see [installation guide](https://www.nextflow.io/docs/latest/install.html)
+- **Nextflow 25.10.0 or later**, installed as a conda environment (see the [installation guide](https://www.nextflow.io/docs/latest/install.html))
+- A **SLURM cluster** is recommended for WGS data (see [Basic Usage](Basic-Usage))
 
 
 ---
@@ -48,14 +52,10 @@ Available reference genomes:
 
 For questions or issues, please open a GitHub Issue or contact the [Alexandrov Lab](https://github.com/AlexandrovLab).
 
-Copyright (c) 2026 Ting Yang, George Wu, and the Alexandrov lab
+## License
 
-All rights reserved.
+SomaticBunny is released under the BSD 2-Clause License (see [`LICENSE.txt`](https://github.com/AlexandrovLab/SomaticBunny/blob/main/LICENSE.txt)).
 
-This repository contains unpublished research software and analysis workflows.
+Copyright (c) 2026, The Regents of the University of California. Pipeline developed by Ting Yang and George Wu (Alexandrov Lab).
 
-Permission is granted only to authorized collaborators for review and collaborative research purposes.
-
-Redistribution, public posting, reuse, modification, or incorporation into other projects without explicit written permission from the authors is prohibited.
-
-This software and associated methods are unpublished work.
+The tools the pipeline runs (GATK, Strelka2, SAGE, MuSE, Manta, Delly, ASCAT, CNVkit, Conpair, ...) are installed by Conda and keep their own licenses.
