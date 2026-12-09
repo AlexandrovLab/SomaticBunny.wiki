@@ -8,7 +8,7 @@
 - [Installation](Installation)
 - [Configuration](Configuration)
 
-## Using SMURF
+## Using SomaticBunny
 - [Basic Usage](Basic-Usage)
 - [Advanced Usage](Advanced-Usage)
 
